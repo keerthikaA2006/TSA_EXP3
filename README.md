@@ -10,38 +10,40 @@ type to fit the data.
 4. Store the results in an array
 5. Represent the result in graphical representation as given below.
 ### PROGRAM:
-```import pandas as pd
-import matplotlib.pyplot as plt
+```
+# Import libraries
+import pandas as pd
 import numpy as np
+import matplotlib.pyplot as plt
 
+# Read gold dataset
 data = pd.read_csv('/content/gld_price_data.csv')
 
-data = data['GLD'].dropna().values
+# Calculate gold price difference
+data = data['GLD'].diff().dropna().values
 
+# Calculate mean and variance
 N = len(data)
-
-lags = range(35)
-
-autocorr_values = []
-
 mean_data = np.mean(data)
 variance_data = np.var(data)
 
-normalized_data = (data - mean_data) / np.sqrt(variance_data)
+# Calculate autocorrelation
+lags = range(35)
+autocorr_values = []
 
-# Go through lag components one-by-one
 for lag in lags:
     if lag == 0:
         autocorr_values.append(1)
     else:
-        auto_cov = np.sum((data[:-lag] - mean_data) * (data[lag:] - mean_data)) / N
-        autocorr_values.append(auto_cov / variance_data)
+        value = np.sum((data[:-lag] - mean_data) *
+                       (data[lag:] - mean_data))
 
-# Display the graph
+        autocorr_values.append((value / N) / variance_data)
+
+# Display graph
 plt.figure(figsize=(10, 6))
 
 plt.stem(lags, autocorr_values)
-
 plt.axhline(y=0, color='red', linewidth=1.5)
 
 plt.title('Autocorrelation of Data')
@@ -49,8 +51,8 @@ plt.xlabel('Lag')
 plt.ylabel('Autocorrelation')
 
 plt.grid(True)
-
 plt.show()
+
 ```
 
 ### OUTPUT:
