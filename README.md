@@ -56,7 +56,7 @@ plt.show()
 ```
 
 ### OUTPUT:
-![Uploading image.png…]()
+<img width="1072" height="680" alt="image" src="https://github.com/user-attachments/assets/b4843f32-c2c3-4898-9234-c40143891485" />
 
 ### RESULT:
         Thus we have successfully implemented the auto correlation function in python.
